@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proi Edit Video</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111b;color:white;font-family:Arial}
+header{padding:20px;background:#191b2b;text-align:center}
+h1{color:#8c79ff;margin:0}
+main{padding:16px}
+.box{background:#202236;padding:16px;border-radius:14px;margin-bottom:15px}
+video{width:100%;background:#000;border-radius:10px}
+button,.upload{background:#765cff;color:white;border:0;padding:13px;border-radius:9px;font-size:15px;margin:5px 0}
+input{width:100%;margin:12px 0}
+label{display:block;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:#aaa;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>PROI EDIT VIDEO</h1>
+<p>Mobile Video Editor</p>
+</header>
+<main>
+<div class="box">
+<h3>अपना वीडियो चुनें</h3>
+<input type="file" id="file" accept="video/*">
+<video id="video" controls playsinline></video>
+</div>
+<div class="box">
+<h3>Video Editing Tools</h3>
+<label>वीडियो की शुरुआत (सेकंड)</label>
+<input type="number" id="start" value="0" min="0">
+<label>वीडियो का अंत (सेकंड)</label>
+<input type="number" id="end" value="0" min="0">
+<button onclick="preview()">Preview Trim</button>
+<label>Video Speed</label>
+<select id="speed" onchange="changeSpeed()">
+<option value="0.5">0.5x</option>
+<option value="1" selected>1x Normal</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x</option>
+</select>
+<label>Video Filter</label>
+<select id="filter" onchange="changeFilter()">
+<option value="none">Normal</option>
+<option value="grayscale(1)">Black & White</option>
+<option value="sepia(1)">Sepia</option>
+<option value="contrast(1.5)">Contrast</option>
+</select>
+</div>
+<div class="box">
+<h3>Video Controls</h3>
+<div class="row">
+<button onclick="video.play()">Play</button>
+<button onclick="video.pause()">Pause</button>
+<button onclick="video.currentTime=0">Restart</button>
+</div>
+</div>
+</main>
+<footer>Made with Proi Edit Video</footer>
+<script>
+const video=document.getElementById('video');
+document.getElementById('file').onchange=e=>{
+const f=e.target.files[0];
+if(f) video.src=URL.createObjectURL(f);
+};
+function preview(){
+const s=Number(document.getElementById('start').value);
+const end=Number(document.getElementById('end').value);
+if(s>=0 && s<video.duration){
+video.currentTime=s;
+video.play();
+if(end>s){
+video.ontimeupdate=()=>{
+if(video.currentTime>=end){
+video.pause();
+video.ontimeupdate=null;
+}
+};
+}
+}
+}
+function changeSpeed(){
+video.playbackRate=Number(document.getElementById('speed').value);
+}
+function changeFilter(){
+video.style.filter=document.getElementById('filter').value;
+}
+</script>
+</body>
+</html>
